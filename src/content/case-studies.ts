@@ -231,8 +231,8 @@ export const studies: Record<Locale, Record<StudySlug, Study>> = {
       "name": "JamHub",
       "title": "Da dúvida sobre o que tocar a um aplicativo publicado.",
       "kind": "Projeto pessoal · Desenvolvimento com IA",
-      "intro": "Criei o JamHub para escolher o que tocar no violão, organizar meu repertório e abrir cifras sem repetir a mesma pesquisa. Usei o ChatGPT para discutir produto e direção visual e o Codex para desenvolver e verificar a aplicação por etapas.",
-      "role": "Concepção do produto, definição de escopo, direção visual e condução do desenvolvimento frontend com ChatGPT e Codex.",
+      "intro": "Criei o JamHub para escolher o que tocar no violão, organizar meu repertório e acessar cifras. Combinei minha experiência em frontend e integrações com ChatGPT e Codex: a IA escreveu a maior parte do código; eu defini o produto, orientei os ajustes, revisei as alterações e testei o aplicativo.",
+      "role": "Definição do produto e dos critérios de entrega, orientação da implementação, revisão de código e testes, aplicando minha experiência com React, TypeScript e integrações.",
       "status": "MVP publicado · Piloto Spotify por sessão",
       "stack": [
         "React",
@@ -245,20 +245,20 @@ export const studies: Record<Locale, Record<StudySlug, Study>> = {
       "liveUrl": "https://jamhub-web.pages.dev/",
       "aiProcess": [
         {
-          "title": "Eu: problema e prioridades",
-          "text": "Parti de uma necessidade minha e defini restrições: uso no celular, dados no dispositivo e uma arquitetura simples. Pedi a evolução do roadmap e referências visuais para orientar a implementação."
+          "title": "Minha experiência: contexto e critérios",
+          "text": "Parti de uma necessidade minha e usei minha experiência em frontend para orientar o escopo e o comportamento esperado. Defini prioridades, pedi ajustes e mantive o foco em um aplicativo simples de usar no celular."
         },
         {
-          "title": "ChatGPT: explorar e planejar",
-          "text": "Usei a conversa para comparar alternativas, organizar sprints e discutir critérios de aceite. As referências visuais ajudaram a descrever a experiência que eu queria."
+          "title": "ChatGPT: planejamento e referências",
+          "text": "Usei o ChatGPT para explorar alternativas, estruturar sprints e propor referências visuais. Avaliei essas propostas e pedi que a direção visual fosse levada ao contexto de implementação no Codex."
         },
         {
-          "title": "Codex: desenvolver e verificar",
-          "text": "Levei esse contexto ao repositório, com instruções em AGENTS.md e documentação de produto. Conduzi a implementação em etapas, com testes, revisão de comportamento e publicação."
+          "title": "Codex: a maior parte do código",
+          "text": "O Codex escreveu a maior parte da implementação e apoiou a criação e execução de testes, a investigação de problemas e a documentação. Direcionei o trabalho com contexto, restrições e pedidos de ajuste por etapa."
         },
         {
-          "title": "Eu: experimentar e decidir",
-          "text": "Testei o aplicativo no Android e usei os resultados para orientar os próximos passos. O planejamento foi ajustado quando surgiram limitações de busca, persistência e integração."
+          "title": "Minha atuação: revisão e teste",
+          "text": "Revisei as alterações e testei o aplicativo, inclusive no Android. Minha experiência com interfaces e integrações entrou na avaliação dos fluxos e dos resultados: usei o que observei para pedir correções e decidir os próximos passos."
         }
       ],
       "stages": [
@@ -275,7 +275,7 @@ export const studies: Record<Locale, Record<StudySlug, Study>> = {
           "text": "O piloto Spotify permite consultar playlists por sessão. A descoberta automática de cifras continua em experimento local; o produto publicado mantém favoritos, catálogo e buscas nas fontes originais."
         }
       ],
-      "result": "O JamHub saiu do planejamento para um aplicativo publicado, com repertório local, favoritos, registro da última prática e Modo roda. A IA participou do planejamento e do desenvolvimento; as sugestões musicais atuais seguem regras do repertório.",
+      "result": "O resultado desse trabalho conjunto é um aplicativo publicado, com repertório local, favoritos, registro da última prática e Modo roda. Minha contribuição reuniu definição de produto, orientação técnica, revisão e testes; ChatGPT e Codex apoiaram o planejamento e a construção. As sugestões musicais atuais seguem regras do repertório.",
       "outcomes": [
         {
           "title": "Um produto que posso abrir",
@@ -536,8 +536,8 @@ export const studies: Record<Locale, Record<StudySlug, Study>> = {
       "name": "JamHub",
       "title": "From wondering what to play to a published app.",
       "kind": "Personal project · AI-assisted development",
-      "intro": "I created JamHub to choose what to play on guitar, organize my repertoire and open chord charts without repeating the same searches. I used ChatGPT to discuss the product and visual direction, and Codex to develop and check the application in stages.",
-      "role": "Product concept, scope definition, visual direction and leading frontend development with ChatGPT and Codex.",
+      "intro": "I created JamHub to choose what to play on guitar, organize my repertoire and access chord charts. I combined my frontend and integration experience with ChatGPT and Codex: AI wrote most of the code; I defined the product, guided changes, reviewed the implementation and tested the app.",
+      "role": "Product and acceptance criteria definition, implementation guidance, code review and testing, applying my experience with React, TypeScript and integrations.",
       "status": "Published MVP · Session-based Spotify pilot",
       "stack": [
         "React",
@@ -550,20 +550,20 @@ export const studies: Record<Locale, Record<StudySlug, Study>> = {
       "liveUrl": "https://jamhub-web.pages.dev/",
       "aiProcess": [
         {
-          "title": "Me: problem and priorities",
-          "text": "I started with my own need and set constraints: mobile use, data on the device and a simple architecture. I requested roadmap changes and visual references to guide implementation."
+          "title": "My experience: context and criteria",
+          "text": "I started with my own need and used my frontend experience to guide scope and expected behavior. I set priorities, requested changes and kept the focus on an app that is simple to use on mobile."
         },
         {
-          "title": "ChatGPT: explore and plan",
-          "text": "I used the conversation to compare alternatives, organize sprints and discuss acceptance criteria. The visual references helped describe the experience I wanted."
+          "title": "ChatGPT: planning and references",
+          "text": "I used ChatGPT to explore alternatives, organize sprints and propose visual references. I evaluated those proposals and asked for the visual direction to be included in the implementation context for Codex."
         },
         {
-          "title": "Codex: develop and check",
-          "text": "I brought that context into the repository through AGENTS.md and product documentation. I guided staged implementation with tests, behavior checks and publication."
+          "title": "Codex: most of the code",
+          "text": "Codex wrote most of the implementation and supported writing and running tests, investigating problems and documenting the project. I directed the work through context, constraints and requests for changes at each stage."
         },
         {
-          "title": "Me: try it and decide",
-          "text": "I tested the app on Android and used the results to guide the next steps. Plans changed as search, persistence and integration limitations emerged."
+          "title": "My role: review and testing",
+          "text": "I reviewed changes and tested the app, including on Android. My interface and integration experience informed how I assessed flows and results: I used what I observed to request fixes and decide the next steps."
         }
       ],
       "stages": [
@@ -580,7 +580,7 @@ export const studies: Record<Locale, Record<StudySlug, Study>> = {
           "text": "The Spotify pilot reads playlists within a session. Automatic chord-chart discovery remains a local experiment; the published product keeps favorites, a catalog and searches on the original sources."
         }
       ],
-      "result": "JamHub moved from planning to a published application with a local repertoire, favorites, last-practice tracking and Jam mode. AI supported planning and development; current song suggestions follow repertoire rules.",
+      "result": "The outcome of this collaboration is a published app with a local repertoire, favorites, last-practice tracking and Jam mode. My contribution combined product definition, technical guidance, review and testing; ChatGPT and Codex supported planning and implementation. Current song suggestions follow repertoire rules.",
       "outcomes": [
         {
           "title": "An app I can open",

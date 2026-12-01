@@ -57,3 +57,7 @@ A conversa documenta planejamento, propostas visuais e pedidos de Nicolas para a
 Conferidos CSV e biblioteca local, backup, piloto Spotify, PKCE, retorno, paginação, comparação em memória e cancelamento ao desconectar. Executados os 46 testes existentes, todos aprovados. Os testes de API usam respostas simuladas. A consulta real e o retorno geral no Android são evidências documentadas do projeto, sem repetição com conta real nesta revisão.
 
 A importação permanente Spotify permanece em avaliação; histórico completo e descoberta por artistas semelhantes são roadmap. A busca automática de cifras é experimento local. Não foram publicadas playlists, backups, credenciais ou relatórios pessoais. As metas de tempo, relevância e custo do chat não foram convertidas em métricas de resultado.
+
+### Divisão de atuação confirmada por Nicolas
+
+Nicolas confirmou diretamente nesta conversa: a IA escreveu a maior parte do código do JamHub; ele definiu o produto, orientou ajustes, revisou e testou. O case e o destaque na página inicial passaram a declarar essa divisão explicitamente. A experiência citada em React, TypeScript, frontend e integrações já consta do histórico profissional. A redação relaciona essa experiência à definição de critérios, orientação, revisão e avaliação do aplicativo, sem atribuir escrita manual de código não confirmada ou percentuais de produtividade.

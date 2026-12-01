@@ -140,14 +140,14 @@ export const engineering: Record<Locale, Partial<Record<StudySlug, EngineeringCa
     },
     "jamhub": {
       "title": "Integrar o Spotify sem misturar a sessão com a biblioteca",
-      "intro": "O roadmap previa importar playlists diretamente. Durante a implementação, a leitura da API e a gravação permanente passaram a ser tratadas como decisões separadas.",
+      "intro": "Um exemplo da revisão técnica durante o desenvolvimento com IA foi separar a consulta ao Spotify da gravação permanente na biblioteca.",
       "problem": "A biblioteca já combinava músicas por título e artista. Gravar a resposta da API pelo mesmo caminho misturaria as origens e dificultaria separar o que remover na desconexão e o que preservar no backup.",
-      "decision": "Mantive a biblioteca de CSV e cadastro manual independente do piloto. A consulta Spotify usa PKCE, prévia em memória e comparação com o repertório. Desconectar cancela requisições pendentes e descarta a sessão e seus resultados.",
+      "decision": "Com apoio do Codex, evoluímos o piloto mantendo a biblioteca de CSV e cadastro manual independente da sessão Spotify. O código usa PKCE, prévia em memória e comparação com o repertório. Minha atuação foi orientar a evolução, revisar as alterações e testar o resultado.",
       "tradeoff": "O piloto permite experimentar a consulta, mas ainda não acrescenta as faixas novas à biblioteca permanente. Essa evolução depende de uma definição de origem, retenção, desconexão e backup.",
       "story": {
         "title": "Da importação proposta a um piloto delimitado",
         "before": "O planejamento previa conectar o Spotify e importar as playlists para o repertório.",
-        "change": "Separei a consulta por sessão da biblioteca permanente e mantive CSV, favoritos e progresso independentes.",
+        "change": "Orientei a evolução e revisei o piloto, com a consulta por sessão separada da biblioteca permanente. A implementação foi desenvolvida com apoio do Codex.",
         "after": "É possível consultar a playlist e comparar os itens com o repertório, sem gravar os resultados da API no backup."
       },
       "flowTitle": "O fluxo implementado",
@@ -315,14 +315,14 @@ export const engineering: Record<Locale, Partial<Record<StudySlug, EngineeringCa
     },
     "jamhub": {
       "title": "Integrate Spotify without mixing the session with the library",
-      "intro": "The roadmap proposed direct playlist import. During implementation, reading the API and permanently saving its data became separate decisions.",
+      "intro": "One example of technical review during AI-assisted development was separating Spotify queries from permanent library storage.",
       "problem": "The library already merged songs by title and artist. Saving API responses through the same path would mix their origins and make it harder to separate what to remove on disconnect from what to preserve in backups.",
-      "decision": "I kept the CSV and manually entered library independent of the pilot. Spotify queries use PKCE, an in-memory preview and comparison against the repertoire. Disconnecting cancels pending requests and discards the session and its results.",
+      "decision": "With Codex, we evolved the pilot while keeping the CSV and manually entered library independent of the Spotify session. The code uses PKCE, an in-memory preview and comparison against the repertoire. My role was to guide the work, review changes and test the result.",
       "tradeoff": "The pilot makes the query flow available to try, but does not add new tracks to the permanent library. That step needs a defined approach to provenance, retention, disconnecting and backup.",
       "story": {
         "title": "From a proposed import to a bounded pilot",
         "before": "The plan was to connect Spotify and import playlists into the repertoire.",
-        "change": "I separated session-based queries from the permanent library and kept CSV data, favorites and progress independent.",
+        "change": "I guided the work and reviewed the pilot, keeping session-based queries separate from the permanent library. The implementation was developed with Codex.",
         "after": "Playlists can be read and compared against the repertoire without saving API results in backups."
       },
       "flowTitle": "The implemented flow",

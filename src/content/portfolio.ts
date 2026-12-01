@@ -71,8 +71,8 @@ export const content = {
       { number: "04", title: "Produto & colaboração", description: "Refinamento técnico, planejamento de sprints, code reviews, mentoria e colaboração próxima com design." },
     ],
     aiEyebrow: "MEU JEITO DE TRABALHAR", aiTitle: ["IA no processo.", "Critério na entrega."],
-    aiText: ["Uso IA para ampliar minha capacidade de investigar, prototipar e desenvolver. Estruturo o contexto, defino o escopo e os critérios de aceite e conduzo a implementação em ciclos curtos.", "Meu trabalho inclui avaliar as sugestões, revisar o código e verificar o comportamento com testes e validação no navegador. Cuido do contexto compartilhado e da confidencialidade das informações de cada projeto."],
-    aiPrinciple: "Uso IA como parte do desenvolvimento e assumo a revisão do que entrego.",
+    aiText: ["Uso minha experiência em frontend, integrações e produto para dar contexto às ferramentas de IA, avaliar alternativas e orientar a implementação.", "A IA apoia a investigação, propõe caminhos e gera código. Minha atuação inclui definir critérios de entrega, revisar alterações e verificar o comportamento com testes e uso do aplicativo. Também cuido do contexto compartilhado e da confidencialidade de cada projeto."],
+    aiPrinciple: "Minha experiência orienta o trabalho com IA, da definição do problema à revisão da entrega.",
     aiSteps: [
       { number: "01", title: "Dar contexto", description: "Investigo o código existente, explico o problema e estabeleço restrições e critérios de aceite antes da implementação." },
       { number: "02", title: "Conduzir a construção", description: "Divido o trabalho em etapas, exploro alternativas e uso a IA em análise de código, prototipação, refatoração e revisão." },
@@ -115,8 +115,8 @@ export const content = {
       { number: "04", title: "Product & collaboration", description: "Technical refinement, sprint planning, code reviews, mentoring and close collaboration with design." },
     ],
     aiEyebrow: "HOW I WORK", aiTitle: ["AI in the process.", "Judgment in delivery."],
-    aiText: ["I use AI to expand my ability to investigate, prototype and develop. I structure the context, define the scope and acceptance criteria, and guide implementation through short iterations.", "My work includes evaluating suggestions, reviewing code and checking behavior through tests and browser validation. I consider the context being shared and the confidentiality of each project's information."],
-    aiPrinciple: "I use AI as part of development and take responsibility for reviewing what I deliver.",
+    aiText: ["I use my frontend, integration and product experience to give AI tools context, assess alternatives and guide implementation.", "AI supports investigation, proposes approaches and generates code. My role includes defining acceptance criteria, reviewing changes and checking behavior through tests and use of the app. I also consider the context being shared and each project's confidentiality."],
+    aiPrinciple: "My experience guides AI-assisted work, from defining the problem to reviewing the delivery.",
     aiSteps: [
       { number: "01", title: "Establish context", description: "I investigate the existing code, explain the problem and define constraints and acceptance criteria before implementation." },
       { number: "02", title: "Guide the work", description: "I break work into stages, explore alternatives and use AI for code analysis, prototyping, refactoring and review." },
