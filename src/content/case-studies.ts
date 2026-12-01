@@ -1,8 +1,8 @@
 import type { Locale } from "./portfolio";
 
 type Evidence = { src: string; width: number; height: number; alt: string; title: string; text: string; source?: string };
-export type Study = { name: string; title: string; kind: string; intro: string; role: string; status: string; stack: string[]; stages: { title: string; text: string }[]; evidence?: Evidence[]; flow?: string[]; productImages?: Evidence[]; outcomes?: { title: string; text: string }[]; result: string; limits: string; links?: { label: string; href: string }[] };
-export const slugs = ["skills-lab", "assisted-form", "awaken", "portfolio-com-ia"] as const;
+export type Study = { name: string; title: string; kind: string; intro: string; role: string; status: string; stack: string[]; stages: { title: string; text: string }[]; evidence?: Evidence[]; flow?: string[]; productImages?: Evidence[]; outcomes?: { title: string; text: string }[]; result: string; limits: string; liveUrl?: string; aiProcess?: { title: string; text: string }[]; links?: { label: string; href: string }[] };
+export const slugs = ["skills-lab", "assisted-form", "awaken", "portfolio-com-ia", "jamhub"] as const;
 export type StudySlug = typeof slugs[number];
 export const studyPath = (slug: string, locale: Locale) => `${locale === "en" ? "/en" : ""}/cases/${slug}/`;
 export const studies: Record<Locale, Record<StudySlug, Study>> = {
@@ -226,6 +226,89 @@ export const studies: Record<Locale, Record<StudySlug, Study>> = {
           "href": "https://github.com/NicolasSuzuki/NicolasSuzuki-portifolio/commit/3033eebe8082ffc82986b46d8d2cfb1367ac7793"
         }
       ]
+    },
+    "jamhub": {
+      "name": "JamHub",
+      "title": "Da dúvida sobre o que tocar a um aplicativo publicado.",
+      "kind": "Projeto pessoal · Desenvolvimento com IA",
+      "intro": "Criei o JamHub para escolher o que tocar no violão, organizar meu repertório e abrir cifras sem repetir a mesma pesquisa. Usei o ChatGPT para discutir produto e direção visual e o Codex para desenvolver e verificar a aplicação por etapas.",
+      "role": "Concepção do produto, definição de escopo, direção visual e condução do desenvolvimento frontend com ChatGPT e Codex.",
+      "status": "MVP publicado · Piloto Spotify por sessão",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "CSS",
+        "OAuth PKCE",
+        "Cloudflare Pages"
+      ],
+      "liveUrl": "https://jamhub-web.pages.dev/",
+      "aiProcess": [
+        {
+          "title": "Eu: problema e prioridades",
+          "text": "Parti de uma necessidade minha e defini restrições: uso no celular, dados no dispositivo e uma arquitetura simples. Pedi a evolução do roadmap e referências visuais para orientar a implementação."
+        },
+        {
+          "title": "ChatGPT: explorar e planejar",
+          "text": "Usei a conversa para comparar alternativas, organizar sprints e discutir critérios de aceite. As referências visuais ajudaram a descrever a experiência que eu queria."
+        },
+        {
+          "title": "Codex: desenvolver e verificar",
+          "text": "Levei esse contexto ao repositório, com instruções em AGENTS.md e documentação de produto. Conduzi a implementação em etapas, com testes, revisão de comportamento e publicação."
+        },
+        {
+          "title": "Eu: experimentar e decidir",
+          "text": "Testei o aplicativo no Android e usei os resultados para orientar os próximos passos. O planejamento foi ajustado quando surgiram limitações de busca, persistência e integração."
+        }
+      ],
+      "stages": [
+        {
+          "title": "Começar pelo repertório",
+          "text": "A primeira entrega importa um CSV, combina músicas por título e artista e preserva favoritos e progresso na reimportação. As sugestões usam os filtros do repertório e regras do aplicativo."
+        },
+        {
+          "title": "Levar o fluxo para o celular",
+          "text": "A evolução acrescentou backup, revisão de músicas, Modo roda e configuração de PWA. O aplicativo foi publicado no Cloudflare Pages, com verificações automatizadas no GitHub Actions."
+        },
+        {
+          "title": "Experimentar integrações antes de ampliar o escopo",
+          "text": "O piloto Spotify permite consultar playlists por sessão. A descoberta automática de cifras continua em experimento local; o produto publicado mantém favoritos, catálogo e buscas nas fontes originais."
+        }
+      ],
+      "result": "O JamHub saiu do planejamento para um aplicativo publicado, com repertório local, favoritos, registro da última prática e Modo roda. A IA participou do planejamento e do desenvolvimento; as sugestões musicais atuais seguem regras do repertório.",
+      "outcomes": [
+        {
+          "title": "Um produto que posso abrir",
+          "text": "O aplicativo está disponível na web e tem configuração de instalação como PWA. O fluxo no Android recebeu meu retorno de aceite geral."
+        },
+        {
+          "title": "Progresso preservado",
+          "text": "Reimportar o CSV mantém os dados do repertório. Backup e restauração permitem transportar a biblioteca entre origens e dispositivos."
+        },
+        {
+          "title": "Um processo verificável",
+          "text": "O repositório público reúne implementação, testes, decisões de arquitetura e o roadmap. A conversa compartilhada mostra como as propostas foram discutidas."
+        }
+      ],
+      "limits": "A importação permanente pelo Spotify segue em avaliação; o piloto mantém sessão e resultados em memória. As últimas mudanças do seletor e do repertório temporário ainda precisam de novo teste real no Android. O histórico completo de prática e as recomendações por artistas semelhantes continuam no roadmap. As metas de tempo e relevância propostas no planejamento ainda não são resultados medidos.",
+      "links": [
+        {
+          "label": "Aplicativo publicado",
+          "href": "https://jamhub-web.pages.dev/"
+        },
+        {
+          "label": "Código e documentação do JamHub",
+          "href": "https://github.com/NicolasSuzuki/jamhub-web"
+        },
+        {
+          "label": "Conversa de planejamento com ChatGPT · Português",
+          "href": "https://chatgpt.com/share/6b0e398d-f6f4-83e8-999f-73d2948b7284"
+        },
+        {
+          "label": "Implementação consultada · b1add89",
+          "href": "https://github.com/NicolasSuzuki/jamhub-web/commit/b1add89"
+        }
+      ]
     }
   },
   "en": {
@@ -446,6 +529,89 @@ export const studies: Record<Locale, Record<StudySlug, Study>> = {
         {
           "label": "Inspect the identity restoration and improvements",
           "href": "https://github.com/NicolasSuzuki/NicolasSuzuki-portifolio/commit/3033eebe8082ffc82986b46d8d2cfb1367ac7793"
+        }
+      ]
+    },
+    "jamhub": {
+      "name": "JamHub",
+      "title": "From wondering what to play to a published app.",
+      "kind": "Personal project · AI-assisted development",
+      "intro": "I created JamHub to choose what to play on guitar, organize my repertoire and open chord charts without repeating the same searches. I used ChatGPT to discuss the product and visual direction, and Codex to develop and check the application in stages.",
+      "role": "Product concept, scope definition, visual direction and leading frontend development with ChatGPT and Codex.",
+      "status": "Published MVP · Session-based Spotify pilot",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "CSS",
+        "OAuth PKCE",
+        "Cloudflare Pages"
+      ],
+      "liveUrl": "https://jamhub-web.pages.dev/",
+      "aiProcess": [
+        {
+          "title": "Me: problem and priorities",
+          "text": "I started with my own need and set constraints: mobile use, data on the device and a simple architecture. I requested roadmap changes and visual references to guide implementation."
+        },
+        {
+          "title": "ChatGPT: explore and plan",
+          "text": "I used the conversation to compare alternatives, organize sprints and discuss acceptance criteria. The visual references helped describe the experience I wanted."
+        },
+        {
+          "title": "Codex: develop and check",
+          "text": "I brought that context into the repository through AGENTS.md and product documentation. I guided staged implementation with tests, behavior checks and publication."
+        },
+        {
+          "title": "Me: try it and decide",
+          "text": "I tested the app on Android and used the results to guide the next steps. Plans changed as search, persistence and integration limitations emerged."
+        }
+      ],
+      "stages": [
+        {
+          "title": "Start with the repertoire",
+          "text": "The first release imports a CSV, merges tracks by title and artist, and preserves favorites and progress on reimport. Suggestions use repertoire filters and application rules."
+        },
+        {
+          "title": "Bring the flow to mobile",
+          "text": "Later stages added backup, song review, Jam mode and PWA configuration. The app was published on Cloudflare Pages, with automated checks in GitHub Actions."
+        },
+        {
+          "title": "Try integrations before expanding scope",
+          "text": "The Spotify pilot reads playlists within a session. Automatic chord-chart discovery remains a local experiment; the published product keeps favorites, a catalog and searches on the original sources."
+        }
+      ],
+      "result": "JamHub moved from planning to a published application with a local repertoire, favorites, last-practice tracking and Jam mode. AI supported planning and development; current song suggestions follow repertoire rules.",
+      "outcomes": [
+        {
+          "title": "An app I can open",
+          "text": "The app is available on the web and configured for PWA installation. I gave general acceptance feedback after using the Android flow."
+        },
+        {
+          "title": "Preserved progress",
+          "text": "CSV reimport keeps repertoire data. Backup and restore let the library move between origins and devices."
+        },
+        {
+          "title": "An inspectable process",
+          "text": "The public repository contains implementation, tests, architectural decisions and the roadmap. The shared conversation shows how proposals were discussed."
+        }
+      ],
+      "limits": "Permanent Spotify import is still under evaluation; the pilot keeps sessions and results in memory. The latest selector and temporary-repertoire changes still need another real Android test. Full practice history and similar-artist recommendations remain on the roadmap. Proposed timing and relevance targets are not measured outcomes yet.",
+      "links": [
+        {
+          "label": "Published application",
+          "href": "https://jamhub-web.pages.dev/"
+        },
+        {
+          "label": "JamHub source and documentation",
+          "href": "https://github.com/NicolasSuzuki/jamhub-web"
+        },
+        {
+          "label": "Planning conversation with ChatGPT · Portuguese",
+          "href": "https://chatgpt.com/share/6b0e398d-f6f4-83e8-999f-73d2948b7284"
+        },
+        {
+          "label": "Reviewed implementation · b1add89",
+          "href": "https://github.com/NicolasSuzuki/jamhub-web/commit/b1add89"
         }
       ]
     }

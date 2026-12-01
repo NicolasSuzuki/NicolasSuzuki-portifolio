@@ -137,6 +137,51 @@ export const engineering: Record<Locale, Partial<Record<StudySlug, EngineeringCa
         }
       ],
       "review": "Preservo o código e a identidade do cliente. A demonstração abaixo foi criada para este portfólio com dados fictícios; ela mostra a interação sem executar um modelo de IA."
+    },
+    "jamhub": {
+      "title": "Integrar o Spotify sem misturar a sessão com a biblioteca",
+      "intro": "O roadmap previa importar playlists diretamente. Durante a implementação, a leitura da API e a gravação permanente passaram a ser tratadas como decisões separadas.",
+      "problem": "A biblioteca já combinava músicas por título e artista. Gravar a resposta da API pelo mesmo caminho misturaria as origens e dificultaria separar o que remover na desconexão e o que preservar no backup.",
+      "decision": "Mantive a biblioteca de CSV e cadastro manual independente do piloto. A consulta Spotify usa PKCE, prévia em memória e comparação com o repertório. Desconectar cancela requisições pendentes e descarta a sessão e seus resultados.",
+      "tradeoff": "O piloto permite experimentar a consulta, mas ainda não acrescenta as faixas novas à biblioteca permanente. Essa evolução depende de uma definição de origem, retenção, desconexão e backup.",
+      "story": {
+        "title": "Da importação proposta a um piloto delimitado",
+        "before": "O planejamento previa conectar o Spotify e importar as playlists para o repertório.",
+        "change": "Separei a consulta por sessão da biblioteca permanente e mantive CSV, favoritos e progresso independentes.",
+        "after": "É possível consultar a playlist e comparar os itens com o repertório, sem gravar os resultados da API no backup."
+      },
+      "flowTitle": "O fluxo implementado",
+      "flow": [
+        {
+          "title": "Conectar",
+          "text": "PKCE e state associam o retorno à tentativa iniciada naquela aba."
+        },
+        {
+          "title": "Consultar",
+          "text": "A leitura segue a paginação e compara títulos e artistas com o repertório local."
+        },
+        {
+          "title": "Experimentar",
+          "text": "A prévia informa totais e permite abrir uma lista temporária com músicas já cadastradas."
+        },
+        {
+          "title": "Desconectar",
+          "text": "Requisições pendentes são canceladas e os dados da sessão são descartados."
+        }
+      ],
+      "checks": [
+        {
+          "title": "Importação e persistência",
+          "kind": "Testes automatizados",
+          "text": "Cobrem CSV, deduplicação, reimportação, backup e falhas de armazenamento."
+        },
+        {
+          "title": "Sessão e API",
+          "kind": "Respostas simuladas",
+          "text": "Cobrem retorno inválido, paginação, renovação após 401, comparação de faixas e cancelamento ao desconectar."
+        }
+      ],
+      "review": "Na revisão de 01/12/2026, os 46 testes existentes passaram. O código foi cruzado com a documentação e a versão b1add89 do aplicativo publicado. Os testes de API usam respostas simuladas; a consulta real e o retorno geral no Android estão registrados no projeto, sem nova autorização de conta nesta revisão."
     }
   },
   "en": {
@@ -267,6 +312,51 @@ export const engineering: Record<Locale, Partial<Record<StudySlug, EngineeringCa
         }
       ],
       "review": "I keep the client's code and identity private. The demonstration below was built for this portfolio with fictional data; it shows the interaction without executing an AI model."
+    },
+    "jamhub": {
+      "title": "Integrate Spotify without mixing the session with the library",
+      "intro": "The roadmap proposed direct playlist import. During implementation, reading the API and permanently saving its data became separate decisions.",
+      "problem": "The library already merged songs by title and artist. Saving API responses through the same path would mix their origins and make it harder to separate what to remove on disconnect from what to preserve in backups.",
+      "decision": "I kept the CSV and manually entered library independent of the pilot. Spotify queries use PKCE, an in-memory preview and comparison against the repertoire. Disconnecting cancels pending requests and discards the session and its results.",
+      "tradeoff": "The pilot makes the query flow available to try, but does not add new tracks to the permanent library. That step needs a defined approach to provenance, retention, disconnecting and backup.",
+      "story": {
+        "title": "From a proposed import to a bounded pilot",
+        "before": "The plan was to connect Spotify and import playlists into the repertoire.",
+        "change": "I separated session-based queries from the permanent library and kept CSV data, favorites and progress independent.",
+        "after": "Playlists can be read and compared against the repertoire without saving API results in backups."
+      },
+      "flowTitle": "The implemented flow",
+      "flow": [
+        {
+          "title": "Connect",
+          "text": "PKCE and state associate the callback with the attempt started in that tab."
+        },
+        {
+          "title": "Read",
+          "text": "The query follows pagination and compares titles and artists against the local repertoire."
+        },
+        {
+          "title": "Try",
+          "text": "The preview reports totals and opens a temporary list of songs already in the library."
+        },
+        {
+          "title": "Disconnect",
+          "text": "Pending requests are cancelled and session data is discarded."
+        }
+      ],
+      "checks": [
+        {
+          "title": "Import and persistence",
+          "kind": "Automated tests",
+          "text": "Cover CSV, deduplication, reimport, backups and storage failures."
+        },
+        {
+          "title": "Session and API",
+          "kind": "Mocked responses",
+          "text": "Cover invalid callbacks, pagination, renewal after 401, track comparison and cancellation on disconnect."
+        }
+      ],
+      "review": "All 46 existing tests passed in the 1 December 2026 review. Code was cross-checked against documentation and the published b1add89 application. API tests use mocked responses; real queries and general Android feedback are recorded in the project, without a new account authorization in this review."
     }
   }
 };

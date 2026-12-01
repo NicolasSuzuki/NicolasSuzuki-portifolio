@@ -117,3 +117,7 @@ Currículo e exportação do LinkedIn fornecidos pelo Nicolas, resumo consolidad
 - História do rascunho do PDI organizada em antes, minha mudança e depois, conferida no histórico de versões.
 - Resultados de comportamento separados de métricas de impacto ainda não disponíveis.
 - Next.js atualizado para 16.4.6; typecheck, build estático e auditoria de dependências aprovados.
+
+## JamHub como case de IA - 01/12/2026
+
+O case `/cases/jamhub/` e sua versão `/en/cases/jamhub/` mostram o ciclo de produto com ChatGPT e Codex, do planejamento ao aplicativo publicado. A seção de IA da página inicial dá acesso ao novo case e preserva o exemplo deste portfólio. O conteúdo distingue o piloto Spotify por sessão da importação permanente ainda em avaliação e aponta para o aplicativo, código público e conversa de planejamento.

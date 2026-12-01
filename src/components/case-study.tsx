@@ -43,10 +43,12 @@ export default function CaseStudy({ slug, locale }: { slug: StudySlug; locale: L
         </dl>
         <ul className="case-stack" aria-label={pt ? "Tecnologias e temas" : "Technologies and topics"}>{c.stack.map(s=><li key={s}>{s}</li>)}</ul>
       </section>
+      {c.liveUrl && <div className="case-live"><a className="button-primary" href={c.liveUrl} target="_blank" rel="noopener noreferrer">{pt ? "Abrir o aplicativo" : "Open the application"}</a><span>{pt ? "Interface em português" : "Application interface in Portuguese"}</span></div>}
       <nav className="case-index" aria-label={pt ? "Nesta página" : "On this page"}>
         {c.productImages && <a href="#product">{pt ? "Telas" : "Screens"}</a>}
         {detail && <a href="#engineering">{pt ? "Decisões" : "Decisions"}</a>}
         {slug === "assisted-form" && <a href="#demo">{pt ? "Demonstração" : "Demonstration"}</a>}
+        {c.aiProcess && <a href="#ai-process">{pt ? "Uso de IA" : "Use of AI"}</a>}
         <a href="#outcome">{pt ? "Resultados" : "Outcomes"}</a>
         <a href="#process">{pt ? "Contexto" : "Background"}</a>
         {c.evidence && <a href="#evidence">Wireframes</a>}
@@ -59,6 +61,10 @@ export default function CaseStudy({ slug, locale }: { slug: StudySlug; locale: L
           </a>
           <figcaption><h3>{e.title}</h3><p>{e.text}</p><a href={e.src} target="_blank" rel="noopener noreferrer">{pt ? "Ampliar captura" : "Enlarge screenshot"}</a></figcaption>
         </figure>)}
+      </section>}
+      {c.aiProcess && <section id="ai-process" className="case-section" aria-labelledby="ai-process-title">
+        <h2 id="ai-process-title">{pt ? "Como usei IA no projeto" : "How I used AI on the project"}</h2>
+        <ol className="case-ai-process">{c.aiProcess.map(step=><li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
       </section>}
       {detail && <CaseEngineering content={detail} locale={locale}/>}
       {slug === "assisted-form" && <AssistedFormDemo locale={locale}/>}
@@ -78,7 +84,7 @@ export default function CaseStudy({ slug, locale }: { slug: StudySlug; locale: L
         </figure>)}</div>
       </details>}
       <section id="limitations" className="case-section case-limits" aria-labelledby="limits-title"><h2 id="limits-title">{pt ? "Estágio atual" : "Current stage"}</h2><p>{c.limits}</p></section>
-      {c.links && <section className="case-section"><h2>{pt ? "Código e histórico" : "Code and history"}</h2><ul className="case-sources">{c.links.map(link=><li key={link.href}><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a></li>)}</ul></section>}
+      {c.links && <section className="case-section"><h2>{c.liveUrl ? (pt ? "Projeto e referências" : "Project and references") : (pt ? "Código e histórico" : "Code and history")}</h2><ul className="case-sources">{c.links.map(link=><li key={link.href}><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a></li>)}</ul></section>}
       <div className="case-actions"><a href={`mailto:${profile.email}?subject=${encodeURIComponent(c.name+" — Portfolio")}`} className="button-primary">{pt ? "Conversar sobre este projeto" : "Discuss this project"}</a><a className="case-back" href={home}>← {back}</a></div>
     </main>
     <footer className="site-footer container"><span>Nicolas Suzuki</span><span>© {new Date().getFullYear()}</span></footer>

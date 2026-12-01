@@ -47,3 +47,13 @@ As duas imagens foram inspecionadas e copiadas sem reconstrução ou geração p
 A história técnica do PDI foi cruzada com as versões `66783fc` e `6ce0757` do frontend do Skills Lab. A versão anterior mantinha título e ação no estado da página até confirmar o item. A evolução acrescenta contrato de rascunho, retomada, salvamento após 650 ms e coordenação com confirmação e descarte. O serviço e seus testes também foram revisados. Os identificadores servem como registro da fonte privada consultada; código e histórico bruto não são publicados.
 
 Os resultados públicos descrevem comportamentos e escopo implementados. Não foram acrescentadas estimativas de produtividade, crescimento, satisfação ou redução de erros. A narrativa visível prioriza a participação de Nicolas; detalhes de testes e da revisão ficam em seções expansíveis.
+
+## JamHub - 01/12/2026
+
+Case adicionado a pedido de Nicolas como exemplo de uso de IA no desenvolvimento de produto. Fontes: conversa compartilhada "Escolher músicas para tocar" (https://chatgpt.com/share/6b0e398d-f6f4-83e8-999f-73d2948b7284), repositório público NicolasSuzuki/jamhub-web e aplicativo https://jamhub-web.pages.dev/. A versão publicada exibiu b1add89, correspondente ao HEAD consultado.
+
+A conversa documenta planejamento, propostas visuais e pedidos de Nicolas para ampliar o roadmap e levar essas referências ao Codex. Propostas e indicadores do assistente foram cruzados com README, AGENTS.md, arquitetura, documentação das sprints e implementação. O texto mantém a participação de Nicolas na condução do produto e distingue planejamento, desenvolvimento assistido e regras determinísticas das sugestões musicais.
+
+Conferidos CSV e biblioteca local, backup, piloto Spotify, PKCE, retorno, paginação, comparação em memória e cancelamento ao desconectar. Executados os 46 testes existentes, todos aprovados. Os testes de API usam respostas simuladas. A consulta real e o retorno geral no Android são evidências documentadas do projeto, sem repetição com conta real nesta revisão.
+
+A importação permanente Spotify permanece em avaliação; histórico completo e descoberta por artistas semelhantes são roadmap. A busca automática de cifras é experimento local. Não foram publicadas playlists, backups, credenciais ou relatórios pessoais. As metas de tempo, relevância e custo do chat não foram convertidas em métricas de resultado.
