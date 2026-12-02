@@ -29,13 +29,13 @@ O build gera um site estático em `dist/`. `npm start` serve esse build localmen
 - `src/content/resume.ts`: redação dos currículos, competências por área e contribuições por experiência, baseadas no conteúdo público.
 - `src/components/portfolio.tsx`: página, navegação, capturas dos projetos e links diretos para os cases.
 - `src/components/case-study.tsx` e `src/content/case-studies.ts`: páginas completas, etapas, evidências e traduções dos cases.
-- `src/app/cases/[slug]/` e `src/app/en/cases/[slug]/`: exportação estática dos cases em português e inglês.
+- `src/app/(pt)/cases/[slug]/` e `src/app/en/cases/[slug]/`: exportação estática dos cases em português e inglês.
 - `public/cases/`: capturas reais de Skills Lab e Awaken com dados de teste; wireframes históricos do Skills Lab.
 - `public/fonts/`: fontes locais e licenças SIL Open Font License.
 - `public/downloads/`: currículos em português e inglês, com texto selecionável e links.
 - `scripts/generate-resumes.mjs` e `scripts/generate_resumes.py`: geração dos currículos a partir do conteúdo público do site.
 - `src/app/globals.css`: identidade visual, tokens e breakpoints.
-- `src/app/layout.tsx`: metadados, idioma inicial e configurações de indexação.
+- `src/content/site-metadata.ts`: metadados, idioma inicial e configurações de indexação.
 - `public/icon.svg`: ícone original do site.
 - `scripts/serve.mjs`: prévia do build estático.
 - `render.yaml`: configuração de publicação como Static Site no Render.
@@ -62,7 +62,7 @@ A avaliação editorial e as informações ainda pendentes estão em [RECRUITING
 
 ## Publicação
 
-O projeto é publicado como exportação estática em [nicolassuzuki-portifolio.onrender.com](https://nicolassuzuki-portifolio.onrender.com). A configuração atual mantém a indexação desativada em `src/app/layout.tsx`.
+O projeto é publicado como exportação estática em [nicolassuzuki-portifolio.onrender.com](https://nicolassuzuki-portifolio.onrender.com). A configuração atual mantém a indexação desativada em `src/content/site-metadata.ts`.
 
 O projeto pode ser hospedado em qualquer plataforma compatível com os arquivos de `dist/`, mantendo os assets de `_next/`.
 
@@ -120,4 +120,4 @@ Currículo e exportação do LinkedIn fornecidos pelo Nicolas, resumo consolidad
 
 ## JamHub como case de IA - 01/12/2026
 
-O case `/cases/jamhub/` e sua versão `/en/cases/jamhub/` mostram o ciclo de produto com ChatGPT e Codex, do planejamento ao aplicativo publicado. A seção de IA da página inicial dá acesso ao novo case e preserva o exemplo deste portfólio. O conteúdo distingue o piloto Spotify por sessão da importação permanente ainda em avaliação e aponta para o aplicativo, código público e conversa de planejamento.
+O case `/cases/jamhub/` e sua versão `/en/cases/jamhub/` mostram o ciclo de produto com ChatGPT e Codex, do planejamento ao aplicativo publicado. A seção de IA da página inicial dá acesso ao novo case e preserva o exemplo deste portfólio. O conteúdo distingue o uso temporário da playlist e o salvamento explícito no repertório local e aponta para o aplicativo, código público e conversa de planejamento.

@@ -61,3 +61,7 @@ A importação permanente Spotify permanece em avaliação; histórico completo 
 ### Divisão de atuação confirmada por Nicolas
 
 Nicolas confirmou diretamente nesta conversa: a IA escreveu a maior parte do código do JamHub; ele definiu o produto, orientou ajustes, revisou e testou. O case e o destaque na página inicial passaram a declarar essa divisão explicitamente. A experiência citada em React, TypeScript, frontend e integrações já consta do histórico profissional. A redação relaciona essa experiência à definição de critérios, orientação, revisão e avaliação do aplicativo, sem atribuir escrita manual de código não confirmada ou percentuais de produtividade.
+
+### Revisão do JamHub após a auditoria
+
+O caso foi reconciliado com o projeto no Codex, o commit público 3a38a76 e a árvore local. O fluxo público oferece uso temporário ou salvamento explícito de título e artista. A revisão local refina a entrada de repertório e foi exercitada com respostas simuladas. A mesclagem de backups e o comportamento de conflitos foram conferidos no código e na suíte local de 49 testes. Os wireframes do Skills Lab ficam acessíveis pelas cópias públicas no próprio portfólio, e os links do Figma seguem registrados como fonte documental.

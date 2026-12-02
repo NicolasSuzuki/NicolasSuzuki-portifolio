@@ -139,49 +139,49 @@ export const engineering: Record<Locale, Partial<Record<StudySlug, EngineeringCa
       "review": "Preservo o código e a identidade do cliente. A demonstração abaixo foi criada para este portfólio com dados fictícios; ela mostra a interação sem executar um modelo de IA."
     },
     "jamhub": {
-      "title": "Integrar o Spotify sem misturar a sessão com a biblioteca",
-      "intro": "Um exemplo da revisão técnica durante o desenvolvimento com IA foi separar a consulta ao Spotify da gravação permanente na biblioteca.",
-      "problem": "A biblioteca já combinava músicas por título e artista. Gravar a resposta da API pelo mesmo caminho misturaria as origens e dificultaria separar o que remover na desconexão e o que preservar no backup.",
-      "decision": "Com apoio do Codex, evoluímos o piloto mantendo a biblioteca de CSV e cadastro manual independente da sessão Spotify. O código usa PKCE, prévia em memória e comparação com o repertório. Minha atuação foi orientar a evolução, revisar as alterações e testar o resultado.",
-      "tradeoff": "O piloto permite experimentar a consulta, mas ainda não acrescenta as faixas novas à biblioteca permanente. Essa evolução depende de uma definição de origem, retenção, desconexão e backup.",
+      "title": "Duas formas de usar a mesma playlist",
+      "intro": "Quando conectei o Spotify à Biblioteca, surgiu uma decisão de produto: tocar as músicas agora ou levar essas faixas para o repertório de prática.",
+      "problem": "A prévia original separava a consulta do lugar em que eu escolhia e tocava as músicas. Ao salvar, eu também precisava preservar a cifra favorita e a prática de faixas que já estavam no repertório.",
+      "decision": "Orientei o Codex a separar sessão e salvamento na interface. A sessão permite buscar e abrir cifras. A ação de salvar reaproveita a mesclagem por título e artista e preserva os dados de prática já cadastrados.",
+      "tradeoff": "O caminho temporário descarta a lista ao encerrar a sessão. O salvamento explícito inclui título e artista no armazenamento local e no backup. Os tokens ficam em memória e são descartados na desconexão.",
       "story": {
-        "title": "Da importação proposta a um piloto delimitado",
-        "before": "O planejamento previa conectar o Spotify e importar as playlists para o repertório.",
-        "change": "Orientei a evolução e revisei o piloto, com a consulta por sessão separada da biblioteca permanente. A implementação foi desenvolvida com apoio do Codex.",
-        "after": "É possível consultar a playlist e comparar os itens com o repertório, sem gravar os resultados da API no backup."
+        "title": "Da consulta à biblioteca",
+        "before": "O piloto inicial era uma prévia da playlist, separada do fluxo de prática.",
+        "change": "Usei minha experiência com interfaces e integrações para orientar duas ações claras no Codex: usar só nesta sessão ou salvar no repertório.",
+        "after": "Posso acessar as cifras pela Biblioteca e decidir se título e artista entram no próximo backup."
       },
-      "flowTitle": "O fluxo implementado",
+      "flowTitle": "O que ocorre após escolher a playlist",
       "flow": [
         {
-          "title": "Conectar",
-          "text": "PKCE e state associam o retorno à tentativa iniciada naquela aba."
-        },
-        {
           "title": "Consultar",
-          "text": "A leitura segue a paginação e compara títulos e artistas com o repertório local."
+          "text": "A conexão de leitura usa PKCE e percorre as páginas da playlist."
         },
         {
-          "title": "Experimentar",
-          "text": "A prévia informa totais e permite abrir uma lista temporária com músicas já cadastradas."
+          "title": "Usar só nesta sessão",
+          "text": "A lista temporária pode ser aberta e filtrada na Biblioteca."
         },
         {
-          "title": "Desconectar",
-          "text": "Requisições pendentes são canceladas e os dados da sessão são descartados."
+          "title": "Salvar no repertório",
+          "text": "Título e artista entram na biblioteca local, com deduplicação e preservação do progresso."
+        },
+        {
+          "title": "Mesclar um backup",
+          "text": "Os registros são combinados. Cifras favoritas divergentes pedem escolha."
         }
       ],
       "checks": [
         {
-          "title": "Importação e persistência",
+          "title": "Regras de dados",
           "kind": "Testes automatizados",
-          "text": "Cobrem CSV, deduplicação, reimportação, backup e falhas de armazenamento."
+          "text": "Casos de duplicatas, mesclagem de backups, conflitos de favorita, armazenamento e sessão Spotify com respostas simuladas."
         },
         {
-          "title": "Sessão e API",
-          "kind": "Respostas simuladas",
-          "text": "Cobrem retorno inválido, paginação, renovação após 401, comparação de faixas e cancelamento ao desconectar."
+          "title": "Jornada no navegador",
+          "kind": "Código e interface",
+          "text": "A revisão do case confirmou Tocar agora e os atalhos de cifras na versão pública. A revisão local registra cenários simulados da importação, dos exemplos e da Biblioteca em mobile."
         }
       ],
-      "review": "Na revisão de 01/12/2026, os 46 testes existentes passaram. O código foi cruzado com a documentação e a versão b1add89 do aplicativo publicado. Os testes de API usam respostas simuladas; a consulta real e o retorno geral no Android estão registrados no projeto, sem nova autorização de conta nesta revisão."
+      "review": "Os 49 testes do projeto local passaram nesta revisão. O aplicativo público exibiu a versão 3a38a76. O aceite da revisão local mais recente com conta Spotify real no Android ainda está pendente."
     }
   },
   "en": {
@@ -314,49 +314,49 @@ export const engineering: Record<Locale, Partial<Record<StudySlug, EngineeringCa
       "review": "I keep the client's code and identity private. The demonstration below was built for this portfolio with fictional data; it shows the interaction without executing an AI model."
     },
     "jamhub": {
-      "title": "Integrate Spotify without mixing the session with the library",
-      "intro": "One example of technical review during AI-assisted development was separating Spotify queries from permanent library storage.",
-      "problem": "The library already merged songs by title and artist. Saving API responses through the same path would mix their origins and make it harder to separate what to remove on disconnect from what to preserve in backups.",
-      "decision": "With Codex, we evolved the pilot while keeping the CSV and manually entered library independent of the Spotify session. The code uses PKCE, an in-memory preview and comparison against the repertoire. My role was to guide the work, review changes and test the result.",
-      "tradeoff": "The pilot makes the query flow available to try, but does not add new tracks to the permanent library. That step needs a defined approach to provenance, retention, disconnecting and backup.",
+      "title": "Two ways to use the same playlist",
+      "intro": "Bringing Spotify into the library raised a product decision. I might want to play the songs now, or keep some of them in my practice repertoire.",
+      "problem": "The first preview was separate from where I chose and played songs. Saving also had to preserve existing chart favorites and practice progress.",
+      "decision": "I guided Codex to separate session use and saving in the interface. A session lets players search and open chord charts. Saving reuses the title-and-artist merge and preserves existing practice data.",
+      "tradeoff": "The temporary route discards the list when the session ends. Explicit saving writes title and artist to local storage and the backup. Tokens stay in memory and are discarded on disconnect.",
       "story": {
-        "title": "From a proposed import to a bounded pilot",
-        "before": "The plan was to connect Spotify and import playlists into the repertoire.",
-        "change": "I guided the work and reviewed the pilot, keeping session-based queries separate from the permanent library. The implementation was developed with Codex.",
-        "after": "Playlists can be read and compared against the repertoire without saving API results in backups."
+        "title": "From preview to library",
+        "before": "The original pilot previewed a playlist outside the practice flow.",
+        "change": "I drew on my interface and integration experience to guide two actions in Codex: use for this session or save to repertoire.",
+        "after": "I can open chord charts from the library and decide whether titles and artists go into the next backup."
       },
-      "flowTitle": "The implemented flow",
+      "flowTitle": "What happens after a playlist is selected",
       "flow": [
         {
-          "title": "Connect",
-          "text": "PKCE and state associate the callback with the attempt started in that tab."
-        },
-        {
           "title": "Read",
-          "text": "The query follows pagination and compares titles and artists against the local repertoire."
+          "text": "The read-only connection uses PKCE and follows playlist pagination."
         },
         {
-          "title": "Try",
-          "text": "The preview reports totals and opens a temporary list of songs already in the library."
+          "title": "Use for this session",
+          "text": "The temporary list can be opened and filtered in the library."
         },
         {
-          "title": "Disconnect",
-          "text": "Pending requests are cancelled and session data is discarded."
+          "title": "Save to repertoire",
+          "text": "Title and artist enter the local library, with deduplication and preserved progress."
+        },
+        {
+          "title": "Merge a backup",
+          "text": "Records are combined. Conflicting chart favorites require a choice."
         }
       ],
       "checks": [
         {
-          "title": "Import and persistence",
+          "title": "Data rules",
           "kind": "Automated tests",
-          "text": "Cover CSV, deduplication, reimport, backups and storage failures."
+          "text": "Cases cover duplicates, backup merges, conflicting chart favorites, storage and Spotify sessions with mocked responses."
         },
         {
-          "title": "Session and API",
-          "kind": "Mocked responses",
-          "text": "Cover invalid callbacks, pagination, renewal after 401, track comparison and cancellation on disconnect."
+          "title": "Browser journey",
+          "kind": "Code and interface",
+          "text": "The case review confirmed Play now and the chord-chart shortcuts in the public build. The local review documents simulated import, demo data and mobile library scenarios."
         }
       ],
-      "review": "All 46 existing tests passed in the 1 December 2026 review. Code was cross-checked against documentation and the published b1add89 application. API tests use mocked responses; real queries and general Android feedback are recorded in the project, without a new account authorization in this review."
+      "review": "All 49 tests in the local project passed in this review. The public app displayed build 3a38a76. Acceptance of the latest local changes with a real Spotify account on Android is pending."
     }
   }
 };
