@@ -64,7 +64,7 @@ export default function CaseStudy({ slug, locale }: { slug: StudySlug; locale: L
         </figure>)}
       </section>}
       {c.aiProcess && <section id="ai-process" className="case-section" aria-labelledby="ai-process-title">
-        <h2 id="ai-process-title">{pt ? "Minha experiência e o apoio da IA" : "My experience and the support of AI"}</h2>
+        <h2 id="ai-process-title">{pt ? "Como organizei o trabalho com IA" : "How I organized the work with AI"}</h2>
         <ol className="case-ai-process">{c.aiProcess.map(step=><li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
       </section>}
       {detail && <CaseEngineering content={detail} locale={locale}/>}

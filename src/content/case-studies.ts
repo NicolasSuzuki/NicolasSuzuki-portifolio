@@ -231,9 +231,9 @@ export const studies: Record<Locale, Record<StudySlug, Study>> = {
       "name": "JamHub",
       "title": "Da playlist à primeira música, com o violão na mão.",
       "kind": "Projeto pessoal · Desenvolvimento com IA",
-      "intro": "Quando eu pegava o violão, gastava tempo escolhendo uma música e procurando a cifra de novo. Criei o JamHub para abrir o repertório, escolher o que tocar e acessar a cifra que já uso. O ChatGPT ajudou a planejar o produto. O Codex escreveu a maior parte do código. Eu defini o que precisava funcionar, guiei as mudanças, revisei e testei.",
-      "role": "Usei minha experiência com React, TypeScript e integrações para definir o comportamento da biblioteca e da conexão com o Spotify, revisar as mudanças e testar a experiência no Android.",
-      "status": "MVP publicado · Biblioteca local e Spotify",
+      "intro": "Criei o JamHub para escolher uma música e chegar à cifra quando pego o violão. Conforme o app cresceu, passei a organizar o trabalho no Codex por função, com gestão de sprints, design, crítica, implementação e QA. A IA escreveu a maior parte do código. Eu defini o produto, escolhi as soluções de interface, orientei as mudanças, revisei e testei.",
+      "role": "Concepção do produto, prioridades de sprint, decisões de interface mobile, orientação da implementação com IA, revisão, testes e autorização das publicações.",
+      "status": "Aplicativo em produção · React, TypeScript e Vite",
       "stack": [
         "React",
         "TypeScript",
@@ -245,72 +245,76 @@ export const studies: Record<Locale, Record<StudySlug, Study>> = {
       "liveUrl": "https://jamhub-web.pages.dev/",
       "aiProcess": [
         {
-          "title": "Defini o que precisava funcionar",
-          "text": "A primeira entrega precisava importar um CSV, sugerir uma música e abrir a cifra no celular. Coloquei no escopo a reimportação sem duplicatas e a preservação do progresso."
+          "title": "Organizei o trabalho por função",
+          "text": "Criei conversas no Codex para explorar ideias, criticar o produto, discutir design, implementar e testar. Usei a gestão de sprints para reunir os pareceres, definir critérios de aceite e encaminhar tarefas ao desenvolvimento."
         },
         {
-          "title": "Usei o ChatGPT para explorar caminhos",
-          "text": "Organizei as sprints, comparei fontes de cifras e refinei a experiência visual no chat. Pedi que essas referências entrassem nas instruções para o Codex."
+          "title": "Comparei alternativas no celular",
+          "text": "Pedi três opções para cada parte do Início. Escolhi uma linha de música com contexto, um painel que mostra primeiro a cifra e uma barra móvel com duas ações claras: abrir a ficha ou ir direto à favorita."
         },
         {
-          "title": "Orientei a implementação com o Codex",
-          "text": "O Codex escreveu a maior parte do código e ajudou nos testes. Dei contexto do repositório, delimitei cada entrega e pedi ajustes de interface e comportamento à medida que o app evoluiu."
+          "title": "Transformei atrito em critério de aceite",
+          "text": "Pedi à revisão crítica que testasse como uma pessoa leiga com pressa para tocar. O parecer reproduziu três ações até a busca externa. Levei o achado para a sprint, com caminho definido para favorita, catálogo e busca, além de foco e toque em telas estreitas."
         },
         {
-          "title": "Revisei código e testei no celular",
-          "text": "Testei o fluxo no Android. Usei minha experiência em frontend para avaliar a ordem das ações e, na integração, tratei acesso, sessão e gravação como escolhas distintas."
+          "title": "Validei antes de publicar",
+          "text": "Separei a implementação da rodada de QA. Usei os resultados do navegador e da suíte automatizada para revisar a entrega e autorizei as publicações. Acrescentei uma função de revisão do diff para mudanças com risco de regressão ou perda de dados."
         }
       ],
       "stages": [
         {
-          "title": "Comecei pelo CSV",
-          "text": "O primeiro fluxo organizava as faixas localmente, sugeria o que tocar e abria a cifra favorita ou a busca na fonte. Isso permitiu testar a rotina antes de conectar uma conta."
+          "title": "Começar pela rotina de tocar",
+          "text": "CSV, repertório local e links de cifras deram forma ao primeiro fluxo. A integração com Spotify passou a oferecer uso temporário ou salvamento explícito de título e artista."
         },
         {
-          "title": "Levei as playlists para a Biblioteca",
-          "text": "O piloto evoluiu de uma prévia para duas opções na mesma jornada. A pessoa pode experimentar as faixas em uma sessão ou salvar título e artista no repertório do dispositivo."
+          "title": "Transformar prática em histórico",
+          "text": "A tela Sua evolução passou a mostrar prática por dia, sequências e resumos. O backup v2 ganhou o histórico, e a importação continuou aceitando arquivos v1."
         },
         {
-          "title": "Mantive o progresso ao trocar de aparelho",
-          "text": "A mesclagem de backups reúne faixas e mantém a prática mais recente e o estágio mais avançado. Quando duas cifras favoritas divergem, o usuário escolhe qual guardar."
+          "title": "Planejar como recuperar o repertório",
+          "text": "Uma revisão crítica simulou a biblioteca corrompida e encontrou a recuperação bloqueada. O fluxo publicado guarda e confere uma cópia do original antes de restaurar um backup compatível."
         }
       ],
-      "result": "Hoje posso abrir o JamHub, usar Tocar agora e chegar à Minha cifra ou a uma fonte externa. As sugestões usam regras e filtros do repertório. A IA entrou na construção do produto.",
+      "result": "O JamHub reúne escolha de música, acesso à cifra, prática e backup em um aplicativo publicado. As revisões passaram a orientar entregas específicas, com critérios para validar navegação no celular e preservação de dados.",
       "outcomes": [
         {
-          "title": "Da sugestão à cifra",
-          "text": "A faixa selecionada reúne a versão favorita, atalhos para duas fontes e o registro da prática."
+          "title": "Até dois toques até a cifra ou a busca",
+          "text": "Nos cenários com toque emulado, Tocar agora passou a levar à cifra salva, ao catálogo ou à busca preenchida em até dois toques. A seleção do resultado externo fica a cargo de quem toca."
         },
         {
-          "title": "Escolha explícita ao importar",
-          "text": "Usar só nesta sessão mantém a playlist temporária. Salvar no repertório leva título e artista para a biblioteca local e para o próximo backup."
-        },
-        {
-          "title": "Continuidade entre aparelhos",
-          "text": "Ao mesclar um backup, o repertório existente continua disponível e conflitos entre favoritas ficam visíveis para revisão."
+          "title": "Histórico que viaja com o backup",
+          "text": "O backup v2 inclui o histórico de prática. Arquivos v1 continuam restauráveis, e a recuperação de dados corrompidos preserva uma cópia do conteúdo original antes da gravação."
         }
       ],
-      "limits": "A versão pública conferida corresponde ao commit 3a38a76. A revisão local do primeiro acesso, da remoção de músicas de exemplo e da escolha de nome para a importação foi exercitada com dados de teste. Falta repetir o fluxo mais recente com conta Spotify real no Android e no PWA instalado. O histórico completo e as recomendações por artistas semelhantes seguem no roadmap.",
+      "limits": "A revisão do case conferiu o build público b040524. Os testes de navegador usam repertório de exemplo e toque emulado. O aceite do fluxo mais recente no Android físico, no PWA instalado, com TalkBack e com uma conta Spotify real continua pendente.",
       "links": [
         {
           "label": "Abrir o JamHub",
           "href": "https://jamhub-web.pages.dev/"
         },
         {
-          "label": "Ver código e documentação",
+          "label": "Ver o código do projeto",
           "href": "https://github.com/NicolasSuzuki/jamhub-web"
         },
         {
-          "label": "Ler a conversa de planejamento com o ChatGPT",
+          "label": "Ler a conversa inicial de planejamento",
           "href": "https://chatgpt.com/share/6b0e398d-f6f4-83e8-999f-73d2948b7284"
         },
         {
-          "label": "Ver a revisão de UX e as verificações",
-          "href": "https://github.com/NicolasSuzuki/jamhub-web/blob/main/docs/ux-review.md"
+          "label": "Ver a melhoria do fluxo de cifras",
+          "href": "https://github.com/NicolasSuzuki/jamhub-web/commit/493521c06a3975a886072a91629bc1256d8cc673"
         },
         {
-          "label": "Ver a versão pública conferida",
-          "href": "https://github.com/NicolasSuzuki/jamhub-web/commit/3a38a76fd12c9b3aa63783ecca8262e28b718135"
+          "label": "Ver o histórico de prática e backup v2",
+          "href": "https://github.com/NicolasSuzuki/jamhub-web/commit/dad1d6d11907f6083cdf90ab9ac6708530469e6c"
+        },
+        {
+          "label": "Ver a recuperação da biblioteca",
+          "href": "https://github.com/NicolasSuzuki/jamhub-web/commit/b04052445238cd9b686d48510c66a12e9be4eacf"
+        },
+        {
+          "label": "Consultar o roteiro de testes",
+          "href": "https://github.com/NicolasSuzuki/jamhub-web/blob/b04052445238cd9b686d48510c66a12e9be4eacf/docs/testing.md"
         }
       ]
     }
@@ -540,9 +544,9 @@ export const studies: Record<Locale, Record<StudySlug, Study>> = {
       "name": "JamHub",
       "title": "From a playlist to the first song on guitar.",
       "kind": "Personal project · AI-assisted development",
-      "intro": "When I picked up my guitar, I spent time deciding what to play and looking up the chord chart again. I built JamHub to open my repertoire, pick a song and get to the chart I already use. ChatGPT helped plan the product. Codex wrote most of the code. I set the requirements, guided changes, reviewed the implementation and tested it.",
-      "role": "I applied my React, TypeScript and integration experience to define how the library and Spotify connection should work, review changes and test the experience on Android.",
-      "status": "Published MVP · Local library and Spotify",
+      "intro": "I built JamHub to pick a song and get to the chord chart when I pick up my guitar. As the app grew, I organized the Codex work by role, with sprint planning, design, critique, implementation and QA. AI wrote most of the code. I defined the product, chose interface approaches, guided changes, reviewed and tested.",
+      "role": "Product concept, sprint priorities, mobile interface decisions, guidance for AI-assisted implementation, review, testing and release approval.",
+      "status": "Live application · React, TypeScript and Vite",
       "stack": [
         "React",
         "TypeScript",
@@ -554,72 +558,76 @@ export const studies: Record<Locale, Record<StudySlug, Study>> = {
       "liveUrl": "https://jamhub-web.pages.dev/",
       "aiProcess": [
         {
-          "title": "I defined what needed to work",
-          "text": "The first release had to import a CSV, suggest a song and open the chord chart on mobile. I scoped reimport without duplicates and preservation of practice progress."
+          "title": "I organized the work by role",
+          "text": "I set up separate Codex chats to explore ideas, critique the product, discuss design, implement and test. I used sprint planning to bring those perspectives together, define acceptance criteria and brief development."
         },
         {
-          "title": "I used ChatGPT to explore options",
-          "text": "I organized the sprints, compared chord-chart sources and refined the visual direction in chat. I asked for those references to be included in the instructions for Codex."
+          "title": "I compared mobile alternatives",
+          "text": "I asked for three options for each part of the home screen. I chose a track row with context, a panel that puts the chart first and a mobile bar with two clear actions for opening the track details or the saved chart."
         },
         {
-          "title": "I guided implementation with Codex",
-          "text": "Codex wrote most of the code and helped with tests. I supplied repository context, set the scope for each release and requested changes to the interface and behavior as the app evolved."
+          "title": "I turned friction into acceptance criteria",
+          "text": "I asked the reviewer to test as a first-time player in a hurry. The review reproduced three actions to reach external search. I brought the finding into the sprint, with separate paths for favorites, catalog links and search, plus focus and touch checks on narrow screens."
         },
         {
-          "title": "I reviewed changes and tested on mobile",
-          "text": "I tested the flow on Android. My frontend experience informed the order of actions, and my integration experience helped me treat access, session data and saving as distinct decisions."
+          "title": "I checked the work before release",
+          "text": "I kept implementation and QA in separate chats. I used browser results and the automated suite to review the delivery and approved releases. I added a diff review role for changes with a risk of regressions or data loss."
         }
       ],
       "stages": [
         {
-          "title": "Start with CSV",
-          "text": "The first flow organized tracks locally, suggested a song and opened a saved chord chart or a search on the source site. This let me try the routine before connecting an account."
+          "title": "Start with the playing routine",
+          "text": "CSV, a local repertoire and chord-chart links formed the first flow. Spotify integration later added temporary use and an explicit option to save titles and artists."
         },
         {
-          "title": "Bring playlists into the library",
-          "text": "The pilot grew from a preview into two choices in the same flow. Players can try tracks in a session or save titles and artists to the device's library."
+          "title": "Keep a practice history",
+          "text": "The progress screen added daily practice, streaks and summaries. Backup v2 includes the history, and the importer still accepts v1 files."
         },
         {
-          "title": "Keep progress across devices",
-          "text": "Backup merging combines tracks and keeps the most recent practice date and highest proficiency level. When two saved chart links conflict, the player chooses which one to keep."
+          "title": "Plan for library recovery",
+          "text": "A critical review simulated a corrupt library and found that recovery was blocked. The released flow saves and checks a copy of the original data before restoring a compatible backup."
         }
       ],
-      "result": "I can open JamHub, choose Play now and get to my saved chord chart or an external source. Song suggestions follow repertoire rules and filters. AI supported the development process.",
+      "result": "JamHub brings song selection, chord charts, practice and backups into a published application. The reviews informed specific releases, with criteria for mobile navigation and data preservation.",
       "outcomes": [
         {
-          "title": "From a suggestion to the chord chart",
-          "text": "The selected song brings together the saved chart, shortcuts to two sources and a practice action."
+          "title": "Up to two taps to a chart or search",
+          "text": "In emulated touch scenarios, Play now reached the saved chart, catalog link or prefilled search in up to two taps. The player selects any external search result."
         },
         {
-          "title": "A deliberate import choice",
-          "text": "Use for this session keeps the playlist temporary. Save to repertoire adds titles and artists to the local library and the next backup."
-        },
-        {
-          "title": "Continuity across devices",
-          "text": "Merging a backup keeps the current repertoire available and surfaces conflicting chart links for review."
+          "title": "Practice history travels with backups",
+          "text": "Backup v2 includes practice history. V1 files are still restorable, and recovery preserves a copy of corrupt original data before writing the replacement."
         }
       ],
-      "limits": "The public version reviewed was commit 3a38a76. Local changes to onboarding, removal of demo songs and naming imported lists were checked with test data. The latest flow still needs a real Spotify account check on Android and in the installed PWA. Full practice history and similar-artist discovery remain on the roadmap.",
+      "limits": "The case review verified public build b040524. Browser checks use sample repertoire and emulated touch. Acceptance of the latest flow on a physical Android device, in the installed PWA, with TalkBack and with a real Spotify account is pending.",
       "links": [
         {
           "label": "Open JamHub",
           "href": "https://jamhub-web.pages.dev/"
         },
         {
-          "label": "View source and documentation",
+          "label": "View the project source",
           "href": "https://github.com/NicolasSuzuki/jamhub-web"
         },
         {
-          "label": "Read the ChatGPT planning conversation in Portuguese",
+          "label": "Read the initial planning conversation in Portuguese",
           "href": "https://chatgpt.com/share/6b0e398d-f6f4-83e8-999f-73d2948b7284"
         },
         {
-          "label": "View UX review and verification notes",
-          "href": "https://github.com/NicolasSuzuki/jamhub-web/blob/main/docs/ux-review.md"
+          "label": "View the improved chord-chart flow",
+          "href": "https://github.com/NicolasSuzuki/jamhub-web/commit/493521c06a3975a886072a91629bc1256d8cc673"
         },
         {
-          "label": "View the public version reviewed",
-          "href": "https://github.com/NicolasSuzuki/jamhub-web/commit/3a38a76fd12c9b3aa63783ecca8262e28b718135"
+          "label": "View practice history and backup v2",
+          "href": "https://github.com/NicolasSuzuki/jamhub-web/commit/dad1d6d11907f6083cdf90ab9ac6708530469e6c"
+        },
+        {
+          "label": "View library recovery",
+          "href": "https://github.com/NicolasSuzuki/jamhub-web/commit/b04052445238cd9b686d48510c66a12e9be4eacf"
+        },
+        {
+          "label": "Read the test plan",
+          "href": "https://github.com/NicolasSuzuki/jamhub-web/blob/b04052445238cd9b686d48510c66a12e9be4eacf/docs/testing.md"
         }
       ]
     }

@@ -65,3 +65,9 @@ Nicolas confirmou diretamente nesta conversa: a IA escreveu a maior parte do có
 ### Revisão do JamHub após a auditoria
 
 O caso foi reconciliado com o projeto no Codex, o commit público 3a38a76 e a árvore local. O fluxo público oferece uso temporário ou salvamento explícito de título e artista. A revisão local refina a entrada de repertório e foi exercitada com respostas simuladas. A mesclagem de backups e o comportamento de conflitos foram conferidos no código e na suíte local de 49 testes. Os wireframes do Skills Lab ficam acessíveis pelas cópias públicas no próprio portfólio, e os links do Figma seguem registrados como fonte documental.
+
+### JamHub como experiência de projeto · 03/12/2026
+
+A revisão consultou os nove chats do projeto no Codex. O histórico registra a solicitação de papéis dedicados, o encaminhamento pelo chat de gestão de sprints, a escolha 1B/2A/3A no chat de design, o cenário de três ações na revisão crítica e a regressão funcional no QA. O chat de revisão técnica foi configurado para mudanças de maior risco. Essa configuração documenta a intenção, enquanto a evidência de execução desta rodada vem de desenvolvimento e QA.
+
+Os commits 493521c, dad1d6d e b040524 comprovam as entregas de navegação para cifras, histórico com backup v2 e recuperação da biblioteca. O build público conferido contém b040524. A suíte atual do projeto passou com 62 testes. Os resultados de toque citados no case são de Chrome emulado e medem até o acionamento do link ou da busca. O aceite final no aparelho permanece pendente.

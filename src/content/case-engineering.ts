@@ -139,49 +139,49 @@ export const engineering: Record<Locale, Partial<Record<StudySlug, EngineeringCa
       "review": "Preservo o código e a identidade do cliente. A demonstração abaixo foi criada para este portfólio com dados fictícios; ela mostra a interação sem executar um modelo de IA."
     },
     "jamhub": {
-      "title": "Duas formas de usar a mesma playlist",
-      "intro": "Quando conectei o Spotify à Biblioteca, surgiu uma decisão de produto: tocar as músicas agora ou levar essas faixas para o repertório de prática.",
-      "problem": "A prévia original separava a consulta do lugar em que eu escolhia e tocava as músicas. Ao salvar, eu também precisava preservar a cifra favorita e a prática de faixas que já estavam no repertório.",
-      "decision": "Orientei o Codex a separar sessão e salvamento na interface. A sessão permite buscar e abrir cifras. A ação de salvar reaproveita a mesclagem por título e artista e preserva os dados de prática já cadastrados.",
-      "tradeoff": "O caminho temporário descarta a lista ao encerrar a sessão. O salvamento explícito inclui título e artista no armazenamento local e no backup. Os tokens ficam em memória e são descartados na desconexão.",
+      "title": "Da revisão crítica a dois toques para tocar",
+      "intro": "A revisão no celular mostrou que a sugestão de música exigia abrir uma ficha antes de acionar a busca. O passo extra aparecia justamente quando eu queria tocar logo.",
+      "problem": "A mesma ação precisava funcionar para três tipos de faixa: com cifra favorita, com cifra no catálogo ou só com busca externa. O destino também precisava estar claro antes do toque.",
+      "decision": "Escolhi manter o atalho da favorita na barra e orientar a abertura automática da ficha quando a faixa ainda não tem favorita. O QA verificou os três caminhos em uma rodada separada no Chrome com toque emulado.",
+      "tradeoff": "O alvo de dois toques chega ao link direto ou à busca já preenchida. Nos casos que dependem de busca, encontrar uma cifra utilizável é uma etapa adicional na fonte externa.",
       "story": {
-        "title": "Da consulta à biblioteca",
-        "before": "O piloto inicial era uma prévia da playlist, separada do fluxo de prática.",
-        "change": "Usei minha experiência com interfaces e integrações para orientar duas ações claras no Codex: usar só nesta sessão ou salvar no repertório.",
-        "after": "Posso acessar as cifras pela Biblioteca e decidir se título e artista entram no próximo backup."
+        "title": "Menos passos entre escolher e tocar",
+        "before": "No cenário sem favorita observado a 390 px, eram três ações de Tocar agora até a busca externa.",
+        "change": "Escolhi um atalho direto para a favorita e uma ficha que se abre sozinha quando é preciso escolher a fonte.",
+        "after": "O teste emulado a 320 e 390 px confirmou até dois toques até o link salvo, a cifra de catálogo ou a busca preenchida."
       },
-      "flowTitle": "O que ocorre após escolher a playlist",
+      "flowTitle": "O que entra no caminho da cifra",
       "flow": [
         {
-          "title": "Consultar",
-          "text": "A conexão de leitura usa PKCE e percorre as páginas da playlist."
+          "title": "Sugerir",
+          "text": "Tocar agora usa o recorte de repertório definido no Início."
         },
         {
-          "title": "Usar só nesta sessão",
-          "text": "A lista temporária pode ser aberta e filtrada na Biblioteca."
+          "title": "Abrir favorita",
+          "text": "Minha cifra abre o endereço salvo pela barra móvel."
         },
         {
-          "title": "Salvar no repertório",
-          "text": "Título e artista entram na biblioteca local, com deduplicação e preservação do progresso."
+          "title": "Mostrar fontes",
+          "text": "Sem favorita, a ficha apresenta a cifra de catálogo ou a busca com música e artista preenchidos."
         },
         {
-          "title": "Mesclar um backup",
-          "text": "Os registros são combinados. Cifras favoritas divergentes pedem escolha."
+          "title": "Voltar para a faixa",
+          "text": "A ficha devolve o foco à barra ao fechar pelo botão ou por Esc."
         }
       ],
       "checks": [
         {
-          "title": "Regras de dados",
-          "kind": "Testes automatizados",
-          "text": "Casos de duplicatas, mesclagem de backups, conflitos de favorita, armazenamento e sessão Spotify com respostas simuladas."
+          "title": "Fluxos no celular emulado",
+          "kind": "QA em chat separado",
+          "text": "O QA registrou cenários de favorita, catálogo, busca e persistência após recarregar, com os destinos conferidos."
         },
         {
-          "title": "Jornada no navegador",
-          "kind": "Código e interface",
-          "text": "A revisão do case confirmou Tocar agora e os atalhos de cifras na versão pública. A revisão local registra cenários simulados da importação, dos exemplos e da Biblioteca em mobile."
+          "title": "Recuperar repertório",
+          "kind": "Testes automatizados",
+          "text": "A suíte cobre backups v1 e v2, arquivo inválido, dados locais corrompidos e falhas de armazenamento."
         }
       ],
-      "review": "Os 49 testes do projeto local passaram nesta revisão. O aplicativo público exibiu a versão 3a38a76. O aceite da revisão local mais recente com conta Spotify real no Android ainda está pendente."
+      "review": "Os 62 testes automatizados passaram na revisão do case. O CI e o deploy do commit b040524 foram confirmados. Os tempos de uso e o aceite no Android físico seguem pendentes."
     }
   },
   "en": {
@@ -314,49 +314,49 @@ export const engineering: Record<Locale, Partial<Record<StudySlug, EngineeringCa
       "review": "I keep the client's code and identity private. The demonstration below was built for this portfolio with fictional data; it shows the interaction without executing an AI model."
     },
     "jamhub": {
-      "title": "Two ways to use the same playlist",
-      "intro": "Bringing Spotify into the library raised a product decision. I might want to play the songs now, or keep some of them in my practice repertoire.",
-      "problem": "The first preview was separate from where I chose and played songs. Saving also had to preserve existing chart favorites and practice progress.",
-      "decision": "I guided Codex to separate session use and saving in the interface. A session lets players search and open chord charts. Saving reuses the title-and-artist merge and preserves existing practice data.",
-      "tradeoff": "The temporary route discards the list when the session ends. Explicit saving writes title and artist to local storage and the backup. Tokens stay in memory and are discarded on disconnect.",
+      "title": "From critical review to two taps",
+      "intro": "The mobile review showed that a song suggestion required opening the track details before starting a search. That extra action got in the way when I wanted to play right away.",
+      "problem": "The same entry point needed to handle a saved chart, a catalog link or an external search. The player also needed to know the destination before tapping.",
+      "decision": "I chose to keep the shortcut to the saved chart in the mobile bar and have the details open automatically when there is no favorite. The QA chat checked all three paths separately in Chrome with emulated touch.",
+      "tradeoff": "The two-tap target covers the direct link or prefilled search. Where a search is needed, finding a usable chart is an additional step on the external site.",
       "story": {
-        "title": "From preview to library",
-        "before": "The original pilot previewed a playlist outside the practice flow.",
-        "change": "I drew on my interface and integration experience to guide two actions in Codex: use for this session or save to repertoire.",
-        "after": "I can open chord charts from the library and decide whether titles and artists go into the next backup."
+        "title": "Fewer steps between choosing and playing",
+        "before": "In the scenario without a favorite observed at 390 px, reaching external search took three actions from Play now.",
+        "change": "I chose a shortcut for the saved chart and made the track details open automatically when the player needs to choose a source.",
+        "after": "Emulated checks at 320 and 390 px verified up to two taps to a saved chart, catalog link or prefilled search."
       },
-      "flowTitle": "What happens after a playlist is selected",
+      "flowTitle": "The path to a chord chart",
       "flow": [
         {
-          "title": "Read",
-          "text": "The read-only connection uses PKCE and follows playlist pagination."
+          "title": "Suggest",
+          "text": "Play now uses the repertoire filters set on the home screen."
         },
         {
-          "title": "Use for this session",
-          "text": "The temporary list can be opened and filtered in the library."
+          "title": "Open a favorite",
+          "text": "My chart opens the saved destination from the mobile bar."
         },
         {
-          "title": "Save to repertoire",
-          "text": "Title and artist enter the local library, with deduplication and preserved progress."
+          "title": "Show sources",
+          "text": "Without a favorite, the details offer a catalog link or a search prefilled with song and artist."
         },
         {
-          "title": "Merge a backup",
-          "text": "Records are combined. Conflicting chart favorites require a choice."
+          "title": "Return to the track",
+          "text": "Closing the details by button or Escape returns focus to the bar."
         }
       ],
       "checks": [
         {
-          "title": "Data rules",
-          "kind": "Automated tests",
-          "text": "Cases cover duplicates, backup merges, conflicting chart favorites, storage and Spotify sessions with mocked responses."
+          "title": "Emulated mobile flows",
+          "kind": "Separate QA chat",
+          "text": "QA recorded favorites, catalog links, search and persistence after reload, including destination checks."
         },
         {
-          "title": "Browser journey",
-          "kind": "Code and interface",
-          "text": "The case review confirmed Play now and the chord-chart shortcuts in the public build. The local review documents simulated import, demo data and mobile library scenarios."
+          "title": "Library recovery",
+          "kind": "Automated tests",
+          "text": "The suite covers v1 and v2 backups, invalid files, corrupt local data and storage failures."
         }
       ],
-      "review": "All 49 tests in the local project passed in this review. The public app displayed build 3a38a76. Acceptance of the latest local changes with a real Spotify account on Android is pending."
+      "review": "All 62 automated tests passed during the case review. CI and deployment for b040524 were verified. Real-use timing and physical Android acceptance are still pending."
     }
   }
 };

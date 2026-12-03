@@ -79,6 +79,13 @@ export const content = {
       { number: "03", title: "Verificar a entrega", description: "Cruzo as sugestões com o código e os contratos reais. Uso testes, revisão de alterações e validação visual e de interação." },
       { number: "04", title: "Aplicar critério", description: "Avalio o contexto que pode ser compartilhado, os limites de cada ferramenta e o que depende de confirmação antes de avançar." },
     ],
+    personalExperience: {
+      "kind": "Projeto pessoal em produção",
+      "title": "JamHub",
+      "role": "Condução de produto e desenvolvimento com IA",
+      "detail": "Organizei sprints e revisões por função no Codex. Defini prioridades, escolhi fluxos de interface, orientei a implementação e conduzi o aceite de um aplicativo de repertório para violão.",
+      "link": "Ver decisões e entregas do JamHub"
+    },
     experienceEyebrow: "EXPERIÊNCIA SELECIONADA", experienceTitle: ["Trajetória em", "desenvolvimento", "de software."], experienceIntro: "Desde 2020, de aplicações web e modernização de código a micro-frontends, componentes documentados e colaboração com produto e design.",
     jobs: [
       { company: "Sevenred", role: "Desenvolvedor Frontend Pleno", period: "2025 — atual", detail: "Atuação em um projeto corporativo com React e TypeScript, arquitetura de micro-frontends, Design Systems, performance e acessibilidade." },
@@ -123,6 +130,13 @@ export const content = {
       { number: "03", title: "Verify the delivery", description: "I check suggestions against real code and contracts, using tests, change reviews, and visual and interaction checks." },
       { number: "04", title: "Exercise judgment", description: "I assess what context can be shared, the limits of each tool and what requires confirmation before proceeding." },
     ],
+    personalExperience: {
+      "kind": "Live personal project",
+      "title": "JamHub",
+      "role": "Product ownership and AI-assisted development",
+      "detail": "I organized sprints and dedicated review roles in Codex. I set priorities, chose interface flows, guided implementation and coordinated acceptance of a live guitar repertoire app.",
+      "link": "See JamHub decisions and releases"
+    },
     experienceEyebrow: "SELECTED EXPERIENCE", experienceTitle: ["A career in", "software", "development."], experienceIntro: "Since 2020, from web applications and code modernization to micro-frontends, documented components and collaboration with product and design.",
     jobs: [
       { company: "Sevenred", role: "Mid-level Frontend Developer", period: "2025 — present", detail: "Work on a corporate project with React and TypeScript, micro-frontend architecture, Design Systems, performance and accessibility." },
