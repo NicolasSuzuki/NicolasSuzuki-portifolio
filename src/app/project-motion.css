@@ -1,0 +1,36 @@
+.project-title-button:focus-visible {
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .project-button:hover .project-title-button {
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-title-button {
+    transition: color 180ms ease;
+  }
+
+  .project-button:focus-within h3 svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-button .project-image-arrow,
+  .project-button h3 svg,
+  .project-button .learning-window {
+    transition: none;
+  }
+
+  .project-button:hover h3 svg,
+  .project-button .project-image-arrow {
+    transform: none;
+  }
+
+  .project-button:hover .learning-window {
+    transform: rotate(-5deg);
+  }
+}

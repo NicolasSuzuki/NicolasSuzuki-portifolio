@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { content, profile, recruitingCopy, type Locale } from "@/content/portfolio";
+import WorkshopChart from "./workshop-chart";
 import { studyPath } from "@/content/case-studies";
 
 function Arrow({ diagonal = false, className = "" }: { diagonal?: boolean; className?: string }) {
@@ -20,8 +21,8 @@ function Monogram() {
 }
 
 function ProjectPreview({ type, locale }: { type: string; locale: Locale }) {
-  if (type === "learning") return <div className="project-visual screenshot-preview" aria-hidden="true">
-    <img src="/cases/skills-lab/application-pdi.png" width="1440" height="1000" alt="" loading="lazy" decoding="async"/>
+  if (type === "learning" || type === "jamhub") return <div className="project-visual screenshot-preview" aria-hidden="true">
+    <img src={type === "jamhub" ? "/cases/jamhub/home.webp" : "/cases/skills-lab/application-pdi.png"} width="1440" height="1000" alt="" loading="lazy" decoding="async"/>
   </div>;
   if (type === "fitness") return <div className="project-visual screenshot-preview awaken-shot" aria-hidden="true">
     <img src="/cases/awaken/application-checkin.png" width="1082" height="2202" alt="" loading="lazy" decoding="async"/>
@@ -107,7 +108,7 @@ export default function Portfolio() {
 
       <div className="technology-strip" aria-label={locale === "pt" ? "Especialidades" : "Specialties"}><div className="container technology-inner"><span>REACT</span><i>✳</i><span>NEXT.JS</span><i>✳</i><span>TYPESCRIPT</span><i>✳</i><span>DESIGN SYSTEMS</span><i>✳</i><span>MICRO-FRONTENDS</span></div></div>
 
-      <section id="projetos" className="section container" aria-labelledby="projects-title"><div className="section-heading"><div><div className="eyebrow"><span className="section-index">01 /</span>{c.selected}</div><h2 id="projects-title">{c.projectsTitle}</h2></div><p>{c.projectsIntro}</p></div><p className="project-visual-note">{r.visualNote}</p><div className="projects-grid">{c.projects.map((project, i) => <article key={project.id} className={`project-card ${i === 0 ? "featured-project" : ""}`}><div className="project-button"><div className="project-image-wrap"><ProjectPreview type={project.preview} locale={locale}/><span className="illustration-label">{project.preview === "form" ? (locale === "pt" ? "DEMONSTRAÇÃO" : "DEMONSTRATION") : (locale === "pt" ? "CAPTURA REAL" : "ACTUAL SCREEN")}</span><span className="project-image-arrow"><Arrow diagonal/></span></div><div className="project-info"><div className="project-kind">{project.kind}<span>/{project.number}</span></div><h3><a className="project-title-button" href={studyPath(project.id, locale)}>{project.name}<Arrow diagonal/></a></h3><p>{project.description}</p><p className="project-role"><strong>{r.roleLabel}:</strong> {r.cases[project.id as keyof typeof r.cases].role}</p><span className="card-stage">{project.statusLabel}</span><div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>{i === 0 && <div className="featured-link">{c.openProject}<Arrow/></div>}</div></div></article>)}</div></section>
+      <section id="projetos" className="section container" aria-labelledby="projects-title"><div className="section-heading"><div><div className="eyebrow"><span className="section-index">01 /</span>{c.selected}</div><h2 id="projects-title">{c.projectsTitle}</h2></div><p>{c.projectsIntro}</p></div><p className="project-visual-note">{r.visualNote}</p><div className="projects-grid">{c.projects.map((project, i) => <article key={project.id} className={`project-card ${i < 2 ? "featured-project" : ""}`}><div className="project-button"><div className="project-image-wrap"><ProjectPreview type={project.preview} locale={locale}/><span className="illustration-label">{project.preview === "form" ? (locale === "pt" ? "DEMONSTRAÇÃO" : "DEMONSTRATION") : (locale === "pt" ? "CAPTURA REAL" : "ACTUAL SCREEN")}</span><span className="project-image-arrow"><Arrow diagonal/></span></div><div className="project-info"><div className="project-kind">{project.kind}<span>/{project.number}</span></div><h3><a className="project-title-button" href={studyPath(project.id, locale)}>{project.name}<Arrow diagonal/></a></h3><p>{project.description}</p><p className="project-role"><strong>{r.roleLabel}:</strong> {r.cases[project.id as keyof typeof r.cases].role}</p><span className="card-stage">{project.statusLabel}</span><div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>{i < 2 && <div className="featured-link">{c.openProject}<Arrow/></div>}</div></div></article>)}</div></section>
 
       <section id="sobre" className="about-section" aria-labelledby="about-title"><div className="container about-grid"><div className="about-copy"><div className="eyebrow"><span className="section-index">02 /</span>{c.aboutEyebrow}</div><h2 id="about-title">{c.aboutTitle[0]}<br/><em>{c.aboutTitle[1]}</em></h2><div className="about-paragraphs">{c.aboutText.map(text => <p key={text}>{text}</p>)}</div><div className="about-facts"><span>{c.education}</span><span>{c.educationExtra}</span><span>{c.languages}</span></div><p className="volunteer-note">↳ {c.volunteer}</p></div><div className="expertise-list">{c.expertise.map(item => <article className="expertise-item" key={item.number}><span className="expertise-number">{item.number}</span><div><h3>{item.title}</h3><p>{item.description}</p></div><Arrow diagonal/></article>)}</div></div></section>
 
@@ -125,11 +126,7 @@ export default function Portfolio() {
               <p>{locale === "pt" ? "No JamHub, aplico o mesmo processo que uso no trabalho. Organizo as sprints, defino critérios de aceite e separo a implementação da revisão e dos testes. A IA escreveu a maior parte do código. Eu decidi o que publicar." : "I use the same process for JamHub as I do at work. I plan sprints, set acceptance criteria and keep implementation separate from review and testing. AI wrote most of the code. I decided what to ship."}</p>
               <a className="text-link" href={studyPath("jamhub", locale)}>{locale === "pt" ? "Explorar o case do JamHub" : "Explore the JamHub case"}<Arrow/></a>
             </div>
-            <figure className="ai-benchmark">
-              <figcaption>{locale === "pt" ? "Filtro por grupo · 5.000 músicas" : "Group filter · 5,000 songs"}</figcaption>
-              <strong>{locale === "pt" ? "712,8 → 36,8 ms" : "712.8 → 36.8 ms"}</strong>
-              <small>{locale === "pt" ? "Tempo de resposta (P95) no desktop, antes e depois da otimização na demo do workshop." : "Desktop response time (P95) before and after optimization in the workshop demo."}</small>
-            </figure>
+            <WorkshopChart locale={locale} />
           </article>
           <article className="ai-example">
             <span className="eyebrow">WORKSHOP · B3</span>

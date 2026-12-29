@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import "@/app/globals.css";
+import "@/app/project-motion.css";
+import "@/app/monogram-motion.css";
 
 export default function SiteDocument({ lang, children }: { lang: "pt-BR" | "en"; children: ReactNode }) {
   return (

@@ -243,6 +243,24 @@ export const studies: Record<Locale, Record<StudySlug, Study>> = {
         "Cloudflare Pages"
       ],
       "liveUrl": "https://jamhub-web.pages.dev/",
+      "productImages": [
+        {
+          "src": "/cases/jamhub/home.webp",
+          "width": 1440,
+          "height": 900,
+          "title": "Escolha da música",
+          "alt": "Início do JamHub com opções para tocar, aprender ou revisar e um temporizador de ensaio",
+          "text": "Com o repertório de demonstração, dá para pedir uma sugestão e definir o tempo de ensaio."
+        },
+        {
+          "src": "/cases/jamhub/detail.webp",
+          "width": 1440,
+          "height": 900,
+          "title": "Biblioteca",
+          "alt": "Biblioteca do JamHub com busca, filtros e links para cifras",
+          "text": "A biblioteca reúne 39 músicas de exemplo em três grupos. Cada faixa tem um atalho para a cifra."
+        }
+      ],
       "aiProcess": [
         {
           "title": "Organizei o trabalho por função",
@@ -560,6 +578,24 @@ export const studies: Record<Locale, Record<StudySlug, Study>> = {
         "Cloudflare Pages"
       ],
       "liveUrl": "https://jamhub-web.pages.dev/",
+      "productImages": [
+        {
+          "src": "/cases/jamhub/home.webp",
+          "width": 1440,
+          "height": 900,
+          "title": "Choosing a song",
+          "alt": "JamHub home screen with play, learn and review options and a practice timer",
+          "text": "With the demo repertoire, you can get a song suggestion and set a practice timer."
+        },
+        {
+          "src": "/cases/jamhub/detail.webp",
+          "width": 1440,
+          "height": 900,
+          "title": "Library",
+          "alt": "JamHub library with search, filters and chord chart links",
+          "text": "The library organizes 39 sample songs into three groups. Each track links to its chord chart."
+        }
+      ],
       "aiProcess": [
         {
           "title": "I organized the work by role",
