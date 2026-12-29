@@ -273,6 +273,10 @@ export const studies: Record<Locale, Record<StudySlug, Study>> = {
         {
           "title": "Planejar como recuperar o repertório",
           "text": "Uma revisão crítica simulou a biblioteca corrompida e encontrou a recuperação bloqueada. O fluxo publicado guarda e confere uma cópia do original antes de restaurar um backup compatível."
+        },
+        {
+          "title": "Medir o filtro com 5.000 músicas",
+          "text": "Na versão de demonstração que preparei para o workshop da B3, o navegador gastava tempo renderizando milhares de linhas. Com páginas de 100 linhas e memoização do resultado filtrado, o P95 no desktop caiu de 712,8 para 36,8 ms, abaixo da meta de 200 ms. O QA também conferiu se a seleção de 150 músicas se mantinha entre páginas."
         }
       ],
       "result": "O JamHub reúne escolha de música, acesso à cifra, prática e backup em um aplicativo publicado. As revisões passaram a orientar entregas específicas, com critérios para validar navegação no celular e preservação de dados.",
@@ -586,6 +590,10 @@ export const studies: Record<Locale, Record<StudySlug, Study>> = {
         {
           "title": "Plan for library recovery",
           "text": "A critical review simulated a corrupt library and found that recovery was blocked. The released flow saves and checks a copy of the original data before restoring a compatible backup."
+        },
+        {
+          "title": "Measure filtering with 5,000 songs",
+          "text": "In the demo I prepared for a B3 workshop, the browser spent most of its time rendering thousands of rows. With 100 rows per page and memoized filter results, desktop P95 fell from 712.8 to 36.8 ms, below the 200 ms target. QA also checked that 150 songs stayed selected across pages."
         }
       ],
       "result": "JamHub brings song selection, chord charts, practice and backups into a published application. The reviews informed specific releases, with criteria for mobile navigation and data preservation.",

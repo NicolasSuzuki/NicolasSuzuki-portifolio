@@ -166,6 +166,14 @@
 .ai-examples .ai-example p{font-size:16px;line-height:1.85}
 .ai-examples .ai-example .text-link{align-self:flex-start;margin-top:auto;padding-top:18px}
 .ai-example-featured{background:var(--surface-featured);border-color:var(--line-featured)}
+.ai-examples .ai-example-featured{grid-column:1/-1;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:32px}
+.ai-benchmark{margin:0;border-left:1px solid var(--line-featured);padding-left:28px;display:grid;gap:12px;line-height:1.5}
+.ai-benchmark strong{color:var(--accent);font-size:clamp(26px,3vw,40px);letter-spacing:-.04em}
+.ai-benchmark small{color:var(--muted);font-size:14px}
+@media(max-width:800px){
+  .ai-examples .ai-example-featured{grid-template-columns:1fr;gap:20px}
+  .ai-benchmark{border-left:0;border-top:1px solid var(--line-featured);padding:20px 0 0}
+}
 .case-live{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin-bottom:30px}
 .case-live span{font-size:14px;line-height:1.7;color:var(--muted)}
 .case-ai-process{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:28px 0 0}
